@@ -1,0 +1,13 @@
+node_modules/
+dist/
+server/dist/
+client/dist/
+.env
+.env.local
+.env.*
+!.env.example
+stitch-export/
+*.log
+*.tsbuildinfo
+.DS_Store
+coverage/
