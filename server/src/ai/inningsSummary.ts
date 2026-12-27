@@ -1,5 +1,6 @@
 import type { InningsScorecard } from '../db/matchStats.js';
 import { callGemini, isGeminiConfigured } from './gemini.js';
+import { verifyNumbersGrounded } from './askMatch.js';
 
 export interface InningsSummaryResult {
   highlights: [string, string, string];
@@ -77,8 +78,16 @@ export async function generateInningsSummary(
         parsed.length === 3 &&
         parsed.every((item) => typeof item === 'string' && item.trim().length > 0)
       ) {
+        const highlights: [string, string, string] = [
+          parsed[0].trim(),
+          parsed[1].trim(),
+          parsed[2].trim()
+        ];
+        if (!verifyNumbersGrounded(highlights.join(' '), compactStats)) {
+          return buildFallbackInningsSummary(scorecard);
+        }
         return {
-          highlights: [parsed[0].trim(), parsed[1].trim(), parsed[2].trim()],
+          highlights,
           source: 'gemini'
         };
       }
