@@ -1,4 +1,4 @@
-const CACHE_NAME = 'krikbuzz-live-v7';
+const CACHE_NAME = 'krikbuzz-live-v8';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.svg', '/icon-512.svg'];
 
 self.addEventListener('install', (event) => {
@@ -101,6 +101,9 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  // Never cache any other /api/* GET responses (e.g. /auth/me, /balls?since=, /chat, /leaderboard)
+  if (url.pathname.startsWith('/api/')) return;
 
   // App shell & static assets: network-first, fallback to cache (or index.html for navigation)
   event.respondWith(
