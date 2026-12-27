@@ -1,0 +1,36 @@
+# Render Blueprint — Web Service only (no expiring Render Free Postgres).
+# Plug in an external managed PostgreSQL URL (e.g., Neon Free Postgres with ?sslmode=require).
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: ENABLE_SIMULATOR
+        sync: false
+      - key: ENABLE_SIMULATOR_AI
+        sync: false
+      - key: SIMULATOR_INTERVAL_MS
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
