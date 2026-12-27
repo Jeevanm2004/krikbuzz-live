@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  accent-color: rgb(var(--color-pitch-emerald));
+  scrollbar-color: rgb(var(--color-outline-variant)) rgb(var(--color-surface));
+
+  /* Light Mode (Stadium Daylight) defaults */
+  --color-surface: 244 247 250;
+  --color-on-surface: 15 23 42;
+  --color-surface-container: 255 255 255;
+  --color-on-surface-container: 15 23 42;
+  --color-surface-container-high: 235 240 246;
+  --color-on-surface-container-high: 15 23 42;
+  --color-on-surface-variant: 71 85 105;
+  --color-outline: 203 213 225;
+  --color-outline-variant: 148 163 184;
+  --color-pitch-emerald: 4 120 87;
+  --color-on-pitch-emerald: 255 255 255;
+  --color-pitch-emerald-container: 209 250 229;
+  --color-on-pitch-emerald-container: 6 95 70;
+  --color-boundary-amber: 146 64 14;
+  --color-on-boundary-amber: 255 255 255;
+  --color-boundary-amber-container: 254 243 199;
+  --color-on-boundary-amber-container: 146 64 14;
+  --color-wicket-crimson: 220 38 38;
+  --color-on-wicket-crimson: 255 255 255;
+  --color-wicket-crimson-container: 254 226 226;
+  --color-on-wicket-crimson-container: 153 27 27;
+  --color-neutral-10: 241 245 249;
+  --color-neutral-90: 30 41 59;
+  --color-control-border: 100 116 139;
+  --backdrop-bg: rgba(15, 23, 42, 0.48);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+/* System dark preference (when user hasn't explicitly forced light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-surface: 11 15 23;
+    --color-on-surface: 244 247 252;
+    --color-surface-container: 19 27 38;
+    --color-on-surface-container: 244 247 252;
+    --color-surface-container-high: 27 37 52;
+    --color-on-surface-container-high: 234 241 255;
+    --color-on-surface-variant: 164 172 186;
+    --color-outline: 41 49 61;
+    --color-outline-variant: 63 71 84;
+    --color-pitch-emerald: 16 185 129;
+    --color-on-pitch-emerald: 0 33 19;
+    --color-pitch-emerald-container: 0 56 36;
+    --color-on-pitch-emerald-container: 111 251 190;
+    --color-boundary-amber: 245 158 11;
+    --color-on-boundary-amber: 42 23 0;
+    --color-boundary-amber-container: 71 42 0;
+    --color-on-boundary-amber-container: 255 221 184;
+    --color-wicket-crimson: 239 68 68;
+    --color-on-wicket-crimson: 26 0 2;
+    --color-wicket-crimson-container: 147 0 19;
+    --color-on-wicket-crimson-container: 255 218 215;
+    --color-neutral-10: 20 28 39;
+    --color-neutral-90: 219 227 242;
+    --color-control-border: 98 112 134;
+    --backdrop-bg: rgba(5, 8, 13, 0.78);
+    --card-shadow: none;
+  }
+}
+
+/* Reflect meta[name="color-scheme"] override back into CSS per Modern Web Guidance */
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']),
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-surface: 11 15 23;
+  --color-on-surface: 244 247 252;
+  --color-surface-container: 19 27 38;
+  --color-on-surface-container: 244 247 252;
+  --color-surface-container-high: 27 37 52;
+  --color-on-surface-container-high: 234 241 255;
+  --color-on-surface-variant: 164 172 186;
+  --color-outline: 41 49 61;
+  --color-outline-variant: 63 71 84;
+  --color-pitch-emerald: 16 185 129;
+  --color-on-pitch-emerald: 0 33 19;
+  --color-pitch-emerald-container: 0 56 36;
+  --color-on-pitch-emerald-container: 111 251 190;
+  --color-boundary-amber: 245 158 11;
+  --color-on-boundary-amber: 42 23 0;
+  --color-boundary-amber-container: 71 42 0;
+  --color-on-boundary-amber-container: 255 221 184;
+  --color-wicket-crimson: 239 68 68;
+  --color-on-wicket-crimson: 26 0 2;
+  --color-wicket-crimson-container: 147 0 19;
+  --color-on-wicket-crimson-container: 255 218 215;
+  --color-neutral-10: 20 28 39;
+  --color-neutral-90: 219 227 242;
+  --color-control-border: 98 112 134;
+  --backdrop-bg: rgba(5, 8, 13, 0.78);
+  --card-shadow: none;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--color-surface));
+    color: rgb(var(--color-on-surface));
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 3px solid rgb(var(--color-pitch-emerald));
+    outline-offset: 2px;
+  }
+}
+
+.card-elevated {
+  box-shadow: var(--card-shadow);
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 92px;
+}
+
+.control-border {
+  border-color: rgb(var(--color-control-border));
+}
+
+@layer components {
+  .btn-primary {
+    cursor: pointer;
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+      filter 140ms ease-out,
+      opacity 140ms ease-out;
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 4px 16px rgb(var(--color-pitch-emerald) / 0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+    box-shadow: 0 1px 6px rgb(var(--color-pitch-emerald) / 0.25);
+  }
+  .btn-primary:disabled {
+    cursor: not-allowed;
+  }
+
+  .btn-surface {
+    cursor: pointer;
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+  .btn-surface:hover:not(:disabled) {
+    border-color: rgb(var(--color-pitch-emerald));
+    box-shadow: 0 2px 10px rgb(var(--color-pitch-emerald) / 0.14);
+    transform: translateY(-1px);
+  }
+  .btn-surface:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+  }
+  .btn-surface:disabled {
+    cursor: not-allowed;
+  }
+
+  .btn-icon {
+    cursor: pointer;
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+  .btn-icon:hover:not(:disabled) {
+    border-color: rgb(var(--color-pitch-emerald));
+    box-shadow: 0 2px 10px rgb(var(--color-pitch-emerald) / 0.16);
+    transform: scale(1.06);
+  }
+  .btn-icon:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+  .btn-icon:hover:not(:disabled) .btn-icon-glyph {
+    transform: rotate(-10deg) scale(1.05);
+  }
+  .btn-icon-glyph {
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .btn-chip {
+    cursor: pointer;
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  .btn-chip:hover:not(:disabled) {
+    border-color: rgb(var(--color-pitch-emerald));
+    background-color: rgb(var(--color-pitch-emerald-container) / 0.55);
+    color: rgb(var(--color-on-pitch-emerald-container));
+    transform: translateY(-1px);
+  }
+  .btn-chip:active:not(:disabled) {
+    transform: translateY(0) scale(0.95);
+  }
+  .btn-chip:disabled {
+    cursor: not-allowed;
+  }
+
+  .btn-danger {
+    cursor: pointer;
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 180ms ease-out,
+      filter 140ms ease-out;
+  }
+  .btn-danger:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 4px 14px rgb(var(--color-wicket-crimson) / 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-danger:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+  }
+}
+
+/* Native <dialog> scroll containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: var(--backdrop-bg);
+  backdrop-filter: blur(4px);
+}
+
+/* Visually hidden utility keeping skip-links accessible on focus */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgb(var(--color-pitch-emerald));
+  color: rgb(var(--color-on-pitch-emerald));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes ballArrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.live-dot-pulse {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.ball-arrive {
+  animation: ballArrive 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot-pulse,
+  .ball-arrive {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-surface,
+  .btn-icon,
+  .btn-icon-glyph,
+  .btn-chip,
+  .btn-danger {
+    transition: none;
+    transform: none !important;
+  }
+}
