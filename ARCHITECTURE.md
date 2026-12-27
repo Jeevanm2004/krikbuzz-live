@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
   Client["React PWA Client (Vite + Tailwind + SW)"]
-  HTTP["Express 5 REST API (/api/*)"]
+  HTTP["Express 4 REST API (/api/*)"]
   WS["ws WebSocket Hub (/ws?matchId&since)"]
   Sim["Demo Match Simulator (<=3s loop)"]
   PG["PostgreSQL 17 (matches, balls, predictions, chat, users)"]

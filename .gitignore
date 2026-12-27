@@ -11,3 +11,4 @@ stitch-export/
 *.tsbuildinfo
 .DS_Store
 coverage/
+.vscode/

@@ -1,4 +1,4 @@
-# Multi-stage production build for Krikbuzz Live (Express 5 + ws + Vite React SPA)
+# Multi-stage production build for Krikbuzz Live (Express 4 + ws + Vite React SPA)
 FROM node:22-alpine AS builder
 WORKDIR /app
 

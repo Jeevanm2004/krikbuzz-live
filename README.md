@@ -1,11 +1,14 @@
 # Krikbuzz Live
 
-Full-stack realtime cricket match centre built to the **India AI Open Round 2** specification and matching the dark pitch-emerald design system.
+Full-stack realtime cricket match centre built to the **India AI Open Round 2** specification with a dark/light pitch-emerald design system.
+
+- **Live Demo:** https://krikbuzz-live-49vy.onrender.com *(hosted on Render Free; may take ~15–50s to wake if idle)*
+- **Architecture:** [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS (mobile-first PWA with offline cached scorecard, VAPID background Web Push wicket alerts, and Web Speech API voice "Ask the Match")
-- **Backend:** Node.js 22, Express 5, `ws` WebSocket server, TypeScript, PostgreSQL 17 (plus optional Redis Pub/Sub via `REDIS_URL` for multi-instance WS scaling and atomic Lua rate limiting)
+- **Backend:** Node.js 22, Express 4, `ws` WebSocket server, TypeScript, PostgreSQL 17 (plus optional Redis Pub/Sub via `REDIS_URL` for multi-instance WS scaling and atomic Lua rate limiting)
 - **AI:** Google Gemini API (`GEMINI_API_KEY` via `.env`, default model `gemini-3.1-flash-lite`) with deterministic grounded fallbacks when unconfigured or rate-limited
 
 ## Prerequisites
@@ -113,7 +116,7 @@ Full-stack realtime cricket match centre built to the **India AI Open Round 2** 
 - **Gemini API Integration (`server/src/ai/`):**
   - `gemini.ts`: Shared REST client targeting `gemini-3.1-flash-lite` (via `GEMINI_MODEL`) with a 60s `429` circuit breaker, abort timeouts, and key-safe error logging.
   - `commentary.ts`: Generates 1-line broadcast commentary strictly from the single ball JSON payload, running asynchronously after DB commit & WS broadcast. Skipped automatically when `ENABLE_SIMULATOR_AI=false` or `wsHub.getClientCount(matchId) === 0` so an idle demo loop does not consume AI quota.
-  - `inningsSummary.ts`: Generates exactly 3 factual bullet highlights as a structured JSON array when an innings completes.
+  - `inningsSummary.ts`: Generates exactly 3 factual bullet highlights as a structured JSON array when an innings completes, verified with `verifyNumbersGrounded()` (falling back deterministically if any number is ungrounded).
   - `moderation.ts`: Evaluates fan chat text for abuse, slurs, harassment, and threats alongside a deterministic baseline filter, returning HTTP `422` when flagged and failing closed (`503`) if Gemini is unavailable.
-  - `askMatch.ts`: Serializes verified PostgreSQL scorecard & ball rows into `MATCH_DATA`, applies prompt-injection and out-of-scope guards before calling Gemini, and runs a post-LLM numeric verifier (`verifyNumbersGrounded`) so ungrounded numbers are rejected rather than returned.
+  - `askMatch.ts`: Serializes verified PostgreSQL scorecard & ball rows (plus precomputed `matchLeaders` for cross-innings top-scorer/best-bowler accuracy) into `MATCH_DATA`, applies prompt-injection and out-of-scope guards before calling Gemini, and runs a post-LLM numeric verifier (`verifyNumbersGrounded`) so ungrounded numbers are rejected rather than returned.
 - **Development Assistance:** Antigravity AI coding assistant was used to scaffold the full-stack TypeScript monorepo, implement the Stitch design tokens, harden security/reliability, add deployment configs, and write unit/contract test suites verified locally against PostgreSQL 17 and Redis.
